@@ -1,0 +1,499 @@
+/* =========================================================
+   CASAL TCHÊ BARBEARIA — index.css
+   Arquivo único de estilos, organizado por seções.
+   Toda cor/espaçamento/fonte é controlada por variáveis CSS.
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --color-bg: #0b0b0c;
+  --color-gold: #cfa15e;
+  --color-gold-light: #e9cd9a;
+  --color-gold-deep: #a97c3f;
+  --color-white: #f5f3ef;
+  --color-white-dim: #c9c6c0;
+  --color-line: rgba(207, 161, 94, 0.35);
+
+  --gradient-gold: linear-gradient(135deg, #a97c3f 0%, #e9cd9a 45%, #cfa15e 100%);
+
+  --font-display: "Bebas Neue", "Oswald", "Manrope", sans-serif;
+  --font-body: "Manrope", "Inter", sans-serif;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --max-width: 720px;
+  --navbar-height: 72px;
+}
+
+/* ---------- 2. Reset ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- 3. Navbar ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-md);
+  background: rgba(11, 11, 12, 0.85);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.navbar--transparent {
+  background: linear-gradient(rgba(11, 11, 12, 0.55), transparent);
+  border-bottom: none;
+}
+
+.navbar__brand {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  color: var(--color-gold-light);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+
+.navbar__brand-segment {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-white-dim);
+}
+
+.navbar__links {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.navbar__link {
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-white-dim);
+  transition: color 150ms ease;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--color-gold-light);
+}
+
+/* ---------- 4. Page background ---------- */
+.page-bg {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Home ("/"): a imagem enviada pelo cliente é o próprio plano de fundo,
+   preservada em sua proporção original (nada é cortado). */
+.page-bg--full {
+  display: flex;
+  justify-content: center;
+  background: var(--color-bg);
+}
+
+/* Páginas internas: mesmo arquivo de imagem, mas ampliado e reposicionado
+   para mostrar somente a textura de fundo (sem logo/texto), cobrindo
+   a tela inteira como pano de fundo ambiente. */
+.page-bg--texture {
+  background-image: url("./assets/images/casaltche-poster.jpg");
+  background-size: 400% auto;
+  background-position: top left;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.page-bg__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.page-bg--texture .page-bg__overlay {
+  background: rgba(6, 6, 7, 0.72);
+}
+
+.page-bg__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 5. Home poster frame ---------- */
+.home-poster {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1053 / 1600;
+  background-image: url("./assets/images/casaltche-poster.jpg");
+  background-size: cover;
+  background-position: center;
+  margin: 0 auto;
+}
+
+/* Áreas clicáveis invisíveis, posicionadas exatamente sobre os elementos
+   "Marque seu horário" e o número de WhatsApp já desenhados na imagem. */
+.home-poster__hotspot {
+  position: absolute;
+  left: 17%;
+  width: 66%;
+  border-radius: var(--radius-md);
+  transition: background 150ms ease;
+}
+
+.home-poster__hotspot:hover,
+.home-poster__hotspot:focus-visible {
+  background: rgba(207, 161, 94, 0.12);
+}
+
+.home-poster__hotspot--card {
+  top: 74.5%;
+  height: 10%;
+}
+
+.home-poster__hotspot--phone {
+  top: 87%;
+  height: 5.5%;
+}
+
+/* ---------- 6. Conteúdo das páginas internas ---------- */
+.section {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-md);
+}
+
+.inner-page {
+  flex: 1;
+  padding-top: calc(var(--navbar-height) + var(--space-lg));
+  padding-bottom: var(--space-xl);
+}
+
+.inner-page__eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--color-gold);
+  margin-bottom: var(--space-xs);
+}
+
+.inner-page__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  letter-spacing: 0.02em;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: var(--space-md);
+}
+
+.inner-page__lead {
+  font-size: 1.05rem;
+  color: var(--color-white);
+  margin-bottom: var(--space-sm);
+}
+
+.inner-page__paragraph {
+  font-size: 0.95rem;
+  color: var(--color-white-dim);
+  margin-bottom: var(--space-lg);
+}
+
+.inner-page__features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+/* ---------- 7. Feature cards (reutilizados em Sobre) ---------- */
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: rgba(207, 161, 94, 0.04);
+}
+
+.feature-card__icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold);
+}
+
+.feature-card__title {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.feature-card__description {
+  font-size: 0.85rem;
+  color: var(--color-white-dim);
+}
+
+/* ---------- 8. Lista de serviços ---------- */
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.services-list__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.services-list__name {
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.services-list__dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--color-line);
+  height: 0;
+}
+
+.services-list__price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-gold-light);
+  letter-spacing: 0.03em;
+}
+
+/* ---------- 9. CTA (usado em Contato) ---------- */
+.cta__whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: 0.05em;
+  color: var(--color-gold-light);
+  background: rgba(207, 161, 94, 0.04);
+  transition: transform 200ms ease, background 200ms ease;
+  margin-top: var(--space-md);
+}
+
+.cta__whatsapp:hover,
+.cta__whatsapp:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(207, 161, 94, 0.08);
+}
+
+.cta__whatsapp-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.cta__whatsapp--block {
+  width: 100%;
+}
+
+/* ---------- 10. Informações de contato ---------- */
+.contact-info {
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contact-info__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  color: var(--color-white-dim);
+}
+
+.contact-info__icon {
+  width: 22px;
+  height: 22px;
+  color: var(--color-gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contact-info__hours {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.contact-info__hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-width: 260px;
+}
+
+/* ---------- 11. Footer (páginas internas) ---------- */
+.footer {
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.footer__values {
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-white-dim);
+}
+
+/* ---------- 12. Botão flutuante WhatsApp ---------- */
+.whatsapp-float {
+  position: fixed;
+  bottom: var(--space-md);
+  right: var(--space-md);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gradient-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 90;
+  transition: transform 200ms ease;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  transform: scale(1.08);
+}
+
+.whatsapp-float__icon {
+  width: 28px;
+  height: 28px;
+  color: #0b0b0c;
+}
+
+/* ---------- 13. Responsivo ---------- */
+@media (max-width: 720px) {
+  .navbar {
+    padding: 0 var(--space-sm);
+  }
+
+  .navbar__links {
+    gap: var(--space-sm);
+  }
+
+  .navbar__link {
+    font-size: 0.78rem;
+  }
+
+  .inner-page__features {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info__hours li {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__brand-segment {
+    display: none;
+  }
+
+  .navbar__links {
+    gap: 0.6rem;
+  }
+
+  .navbar__link {
+    font-size: 0.7rem;
+  }
+}

@@ -10,7 +10,7 @@ export const business = {
     number: "5548996882484", // formato internacional, usado no link wa.me
     display: "48 99688-2484",
   },
-  address: "Rua Exemplo, 123 — Centro, Florianópolis/SC", // ajustar com o endereço real
+  address: "Rod João Gualberto Soares, 8200 — S J Rio Vermelho, Florianópolis/SC", 
   hours: [
     { day: "Terça a sexta", time: "09h às 19h" },
     { day: "Sábado", time: "08h às 17h" },

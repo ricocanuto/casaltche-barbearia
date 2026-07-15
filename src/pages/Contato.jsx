@@ -1,8 +1,8 @@
-import { business } from "../data/business";
-import PageBackground from "../components/PageBackground";
-import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { WhatsAppIcon, PinIcon, ClockIcon } from "../components/icons";
+import { ClockIcon, PinIcon, WhatsAppIcon } from "../components/icons";
+import Navbar from "../components/Navbar";
+import PageBackground from "../components/PageBackground";
+import { business } from "../data/business";
 
 const whatsappLink = `https://wa.me/${business.whatsapp.number}?text=${encodeURIComponent(
   "Olá! Gostaria de marcar um horário na Casal Tchê Barbearia."
